@@ -1,0 +1,39 @@
+{
+  "name": "Holiday",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the holiday"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the holiday (YYYY-MM-DD)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "national",
+        "regional",
+        "company",
+        "sunday"
+      ],
+      "default": "national",
+      "description": "Type of holiday"
+    },
+    "recurring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this holiday recurs annually"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "name",
+    "date"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "HolidaySettings",
+  "type": "object",
+  "properties": {
+    "sundays_as_holidays": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether all Sundays are treated as holidays"
+    },
+    "selected_sundays": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of specific Sunday date strings (YYYY-MM-DD) marked as holidays"
+    },
+    "weekly_holidays": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Recurring weekly holiday day-of-week numbers (0=Sunday, 1=Monday, ..., 6=Saturday)",
+      "default": []
+    },
+    "weekly_holiday_exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specific date strings (YYYY-MM-DD) excluded from weekly holidays",
+      "default": []
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted"
+      ],
+      "default": "draft",
+      "description": "Whether settings are in draft or submitted (locked) state"
+    },
+    "audit_log": {
+      "type": "array",
+      "description": "Log of changes made to holiday settings",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "year": {
+      "type": "number",
+      "description": "The year these settings apply to"
+    }
+  },
+  "required": [
+    "year"
+  ]
+}

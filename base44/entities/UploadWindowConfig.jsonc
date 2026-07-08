@@ -1,0 +1,31 @@
+{
+  "name": "UploadWindowConfig",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category group (e.g. Site, MEP, POD, Facade)"
+    },
+    "sub_item": {
+      "type": "string",
+      "description": "Sub-item label (e.g. Slab Casting, MEP - Site, POD - Factory)"
+    },
+    "from_day": {
+      "type": "number",
+      "description": "Start day of the monthly upload window (1-31)"
+    },
+    "to_day": {
+      "type": "number",
+      "description": "End day of the monthly upload window (1-31)"
+    }
+  },
+  "required": [
+    "project_id",
+    "category",
+    "sub_item"
+  ]
+}

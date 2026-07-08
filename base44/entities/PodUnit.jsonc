@@ -1,0 +1,57 @@
+{
+  "name": "PodUnit",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "tower_id": {
+      "type": "string",
+      "description": "Reference to the parent Tower"
+    },
+    "apartment_id": {
+      "type": "string",
+      "description": "Reference to the parent Apartment"
+    },
+    "unit_id": {
+      "type": "string",
+      "description": "Unique identifier for this POD unit (e.g. POD-T1-A101-B01)"
+    },
+    "pod_type": {
+      "type": "string",
+      "description": "Type of POD (e.g. Bathroom POD, Kitchen POD)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_production",
+        "quality_check",
+        "completed",
+        "on_hold"
+      ],
+      "default": "not_started"
+    },
+    "assigned_team": {
+      "type": "string",
+      "description": "Team or worker assigned to this POD"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Any notes or remarks"
+    },
+    "status_updated_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When status was last changed"
+    }
+  },
+  "required": [
+    "project_id",
+    "tower_id",
+    "apartment_id",
+    "unit_id",
+    "pod_type"
+  ]
+}

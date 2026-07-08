@@ -1,0 +1,28 @@
+{
+  "name": "UserRolePermission",
+  "type": "object",
+  "properties": {
+    "role_name": {
+      "type": "string",
+      "description": "Role name (e.g. Admin, Project Manager)"
+    },
+    "role_color": {
+      "type": "string",
+      "description": "Hex color code for the role badge"
+    },
+    "permissions": {
+      "type": "object",
+      "description": "Map of module_key -> permission level (CRU, CR, R, RU, NIL)",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order in the matrix"
+    }
+  },
+  "required": [
+    "role_name"
+  ]
+}

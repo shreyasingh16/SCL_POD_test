@@ -1,0 +1,242 @@
+{
+  "name": "Tower",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "name": {
+      "type": "string",
+      "description": "Tower name/number (e.g. Tower A, Tower 1)"
+    },
+    "total_floors": {
+      "type": "number",
+      "description": "Total number of floors in this tower"
+    },
+    "total_apartments": {
+      "type": "number",
+      "description": "Total apartments in this tower"
+    },
+    "apartment_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types of apartments in this tower"
+    },
+    "penthouse_floors": {
+      "type": "number",
+      "description": "Number of top floors that are penthouses",
+      "default": 0
+    },
+    "pours_per_floor": {
+      "type": "number",
+      "description": "Default number of pours per floor in this tower"
+    },
+    "floor_pour_counts": {
+      "type": "object",
+      "description": "Per-floor pour count overrides: maps floor number (as string key) to the committed pour count for that specific floor",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "floor_duration_days": {
+      "type": "number",
+      "description": "Typical duration in days to complete one floor cycle"
+    },
+    "first_floor_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Planned start date for the first floor"
+    },
+    "floor_naming_prefix": {
+      "type": "string",
+      "description": "Prefix used when naming floors (e.g. Floor, Level, FL)"
+    },
+    "floor_number_start": {
+      "type": "number",
+      "description": "Starting floor number",
+      "default": 1
+    },
+    "flat_number_prefix": {
+      "type": "string",
+      "description": "Prefix for flat/apartment numbers"
+    },
+    "flats_per_floor": {
+      "type": "number",
+      "description": "Number of flats/apartments per floor"
+    },
+    "clearance_floors_above": {
+      "type": "number",
+      "description": "Number of floors above a particular floor to consider for clearance"
+    },
+    "clearance_lag_above_floor": {
+      "type": "number",
+      "description": "Lag (days) from the above-defined floor"
+    },
+    "clearance_lag_same_floor": {
+      "type": "number",
+      "description": "Lag (days) for the same floor"
+    },
+    "floor_clearance_duration": {
+      "type": "number",
+      "description": "Typical duration in days for floor clearance"
+    },
+    "pod_installation_direction": {
+      "type": "string",
+      "enum": [
+        "top_down",
+        "bottom_up"
+      ],
+      "description": "Top Down or Bottom Up installation approach"
+    },
+    "sandwich_floors": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "List of sandwich floors"
+    },
+    "installation_strategy": {
+      "type": "string",
+      "enum": [
+        "pour_completion",
+        "floor_completion"
+      ],
+      "description": "Whether POD installation starts after pour or floor completion"
+    },
+    "sandwich_floor_clearance_lag": {
+      "type": "number",
+      "description": "Lag (days) from floor clearance to POD installation start for sandwich floors"
+    },
+    "floor_to_floor_pod_duration": {
+      "type": "number",
+      "description": "Duration (days) floor-to-floor for POD installation"
+    },
+    "demand_plan": {
+      "type": "array",
+      "description": "POD demand plan rows",
+      "items": {
+        "type": "object",
+        "properties": {
+          "apt_type": {
+            "type": "string"
+          },
+          "pod_type": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "description": "Platforms/unloading bays with delivery priority",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "pod_intake_per_day": {
+      "type": "number",
+      "description": "Number of PODs that can be received per day"
+    },
+    "floor_platform_sequence": {
+      "type": "object",
+      "description": "Maps floor number to an object of apartment number -> platform index for POD delivery sequence",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    },
+    "pour_apartment_mapping": {
+      "type": "object",
+      "description": "Maps apartment series to pour number for pour-to-apartment assignment",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "platform_apartment_mapping": {
+      "type": "object",
+      "description": "Maps level to an object of flat number -> platform index for platform-to-apartment assignment",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    },
+    "internal_apartment_sequence": {
+      "type": "object",
+      "description": "Maps level to an object of apartment series -> internal sequence number based on POD installation sequence",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    },
+    "unit_schedule": {
+      "type": "array",
+      "description": "Unit schedule uploaded via Excel/CSV",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Tower": {
+            "type": "string"
+          },
+          "Level": {
+            "type": "string"
+          },
+          "Flat No": {
+            "type": "string"
+          },
+          "Apartment Type": {
+            "type": "string"
+          },
+          "POD Type": {
+            "type": "string"
+          },
+          "Type": {
+            "type": "string"
+          },
+          "Color Code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "floor_names": {
+      "type": "object",
+      "description": "Maps floor number (as string key) to a custom display name for the level",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed"
+      ],
+      "default": "not_started"
+    }
+  },
+  "required": [
+    "project_id",
+    "name"
+  ]
+}

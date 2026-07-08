@@ -1,0 +1,31 @@
+{
+  "name": "PodInstallationOffset",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "tower_id": {
+      "type": "string",
+      "description": "Reference to the parent Tower"
+    },
+    "level": {
+      "type": "string",
+      "description": "Floor/level identifier"
+    },
+    "offset_days": {
+      "type": "number",
+      "description": "Number of days offset from floor clearance to POD installation kickoff"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "project_id",
+    "tower_id",
+    "level"
+  ]
+}

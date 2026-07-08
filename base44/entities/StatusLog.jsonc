@@ -1,0 +1,34 @@
+{
+  "name": "StatusLog",
+  "type": "object",
+  "properties": {
+    "pod_unit_id": {
+      "type": "string",
+      "description": "Reference to the POD unit"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the project"
+    },
+    "previous_status": {
+      "type": "string",
+      "description": "Status before the change"
+    },
+    "new_status": {
+      "type": "string",
+      "description": "Status after the change"
+    },
+    "changed_by": {
+      "type": "string",
+      "description": "User who made the change"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the status change"
+    }
+  },
+  "required": [
+    "pod_unit_id",
+    "new_status"
+  ]
+}

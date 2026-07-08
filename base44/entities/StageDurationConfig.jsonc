@@ -1,0 +1,33 @@
+{
+  "name": "StageDurationConfig",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "pod_typology": {
+      "type": "string",
+      "description": "POD typology name (e.g. MP01, PP02)"
+    },
+    "pod_color": {
+      "type": "string",
+      "description": "Color code for the POD type"
+    },
+    "stage_durations": {
+      "type": "object",
+      "description": "Map of stage_key -> duration in days",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "project_id",
+    "pod_typology"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "assigned_role": {
+      "type": "string",
+      "description": "Custom role assigned to this user from the UserRolePermission matrix"
+    },
+    "assigned_projects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this user is mapped to"
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

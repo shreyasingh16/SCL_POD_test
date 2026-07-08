@@ -1,0 +1,36 @@
+{
+  "name": "ProjectWorkflowStage",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "stage_key": {
+      "type": "string",
+      "description": "Unique key for the stage (e.g. podcast, floortile, walltile, finalfn, dispatch)"
+    },
+    "stage_name": {
+      "type": "string",
+      "description": "Display name for the workflow stage"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description of the stage"
+    },
+    "order": {
+      "type": "number",
+      "description": "Sequence order in the workflow"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this stage is active for the project"
+    }
+  },
+  "required": [
+    "project_id",
+    "stage_key",
+    "stage_name"
+  ]
+}

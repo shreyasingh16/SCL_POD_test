@@ -1,0 +1,73 @@
+{
+  "name": "Pour",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "tower_id": {
+      "type": "string",
+      "description": "Reference to the parent Tower"
+    },
+    "floor_number": {
+      "type": "number",
+      "description": "Floor number this pour belongs to"
+    },
+    "pour_number": {
+      "type": "number",
+      "description": "Pour sequence number on this floor (e.g. 1, 2, 3)"
+    },
+    "pour_name": {
+      "type": "string",
+      "description": "Custom label for the pour (e.g. Pour 1, Slab Pour)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "on_hold"
+      ],
+      "default": "not_started"
+    },
+    "planned_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Planned start date for the pour"
+    },
+    "actual_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual date the pour was completed"
+    },
+    "duration_override": {
+      "type": "number",
+      "description": "Custom duration in days (overrides tower default)"
+    },
+    "actual_duration": {
+      "type": "number",
+      "description": "Actual/forecast duration in days (separate from baseline duration_override)"
+    },
+    "clearance_actual_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual/forecast start date for floor clearance (separate from slab)"
+    },
+    "clearance_actual_duration": {
+      "type": "number",
+      "description": "Actual/forecast duration in days for floor clearance (separate from slab)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the pour"
+    }
+  },
+  "required": [
+    "project_id",
+    "tower_id",
+    "floor_number",
+    "pour_number"
+  ]
+}

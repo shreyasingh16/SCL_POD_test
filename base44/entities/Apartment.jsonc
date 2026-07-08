@@ -1,0 +1,40 @@
+{
+  "name": "Apartment",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "tower_id": {
+      "type": "string",
+      "description": "Reference to the parent Tower"
+    },
+    "name": {
+      "type": "string",
+      "description": "Apartment name/number (e.g. Apt 101, Flat A-12)"
+    },
+    "floor_number": {
+      "type": "number",
+      "description": "Floor number"
+    },
+    "apartment_type": {
+      "type": "string",
+      "description": "Type of apartment (e.g. 2BHK, Studio)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed"
+      ],
+      "default": "not_started"
+    }
+  },
+  "required": [
+    "project_id",
+    "tower_id",
+    "name"
+  ]
+}

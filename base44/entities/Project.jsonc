@@ -1,0 +1,76 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description"
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Client or developer name"
+    },
+    "location": {
+      "type": "string",
+      "description": "Project location"
+    },
+    "total_towers": {
+      "type": "number",
+      "description": "Total number of towers"
+    },
+    "total_apartments": {
+      "type": "number",
+      "description": "Total number of apartments across all towers"
+    },
+    "apartment_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types of apartments (e.g. 1BHK, 2BHK, Studio)"
+    },
+    "pod_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types of PODs used in this project (e.g. Bathroom POD, Kitchen POD)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "on_hold",
+        "completed"
+      ],
+      "default": "active"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "target_completion_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sou": {
+      "type": "string",
+      "enum": [
+        "SOU1",
+        "SOU2",
+        "SOU3"
+      ],
+      "default": "SOU1",
+      "description": "SOU assignment for the project"
+    }
+  },
+  "required": [
+    "name",
+    "total_towers",
+    "total_apartments"
+  ]
+}

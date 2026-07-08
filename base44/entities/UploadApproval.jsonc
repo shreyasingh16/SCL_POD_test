@@ -1,0 +1,116 @@
+{
+  "name": "UploadApproval",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the parent Project"
+    },
+    "project_name": {
+      "type": "string",
+      "description": "Project name for display"
+    },
+    "tower_id": {
+      "type": "string",
+      "description": "Reference to the Tower (blank for project-level uploads)"
+    },
+    "tower_name": {
+      "type": "string",
+      "description": "Tower name for display"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "slab_casting",
+        "installation",
+        "factory_schedule",
+        "unit_schedule"
+      ],
+      "description": "Type of upload data"
+    },
+    "request_type_label": {
+      "type": "string",
+      "description": "Human-readable label e.g. Slab Casting, Installation, Factory Schedule"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "site",
+        "factory"
+      ],
+      "description": "Site or Factory upload"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable summary of the upload"
+    },
+    "record_count": {
+      "type": "number",
+      "description": "Number of records in the payload"
+    },
+    "payload": {
+      "type": "array",
+      "description": "Array of update objects to be applied to PodWorkflow or Pour entities on approval",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "preview": {
+      "type": "array",
+      "description": "Display-friendly preview rows for the manager to review",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "requested_by_name": {
+      "type": "string",
+      "description": "Name of the engineer who submitted the request"
+    },
+    "requested_by_email": {
+      "type": "string",
+      "description": "Email of the engineer"
+    },
+    "requested_by_id": {
+      "type": "string",
+      "description": "User ID of the engineer"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "remarks": {
+      "type": "string",
+      "description": "Remarks from the approver (on approval or rejection)"
+    },
+    "reviewed_by_name": {
+      "type": "string",
+      "description": "Name of the manager who reviewed"
+    },
+    "reviewed_by_email": {
+      "type": "string",
+      "description": "Email of the manager"
+    },
+    "reviewed_by_id": {
+      "type": "string",
+      "description": "User ID of the manager"
+    },
+    "reviewed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the request was reviewed"
+    }
+  },
+  "required": [
+    "project_id",
+    "request_type",
+    "category",
+    "status"
+  ]
+}
