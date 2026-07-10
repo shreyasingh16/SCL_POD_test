@@ -2,9 +2,20 @@ import base44 from "@base44/vite-plugin"
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'SCL_POD_test';
+
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? `/${repoName}/` : '/',
   logLevel: 'error', // Suppress warnings, only show errors
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5214',
+        changeOrigin: true,
+      },
+    },
+  },
   plugins: [
     base44({
       // Support for legacy code that imports the base44 SDK with @/integrations, @/entities, etc.
