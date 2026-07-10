@@ -1,0 +1,26 @@
+name: Build and document deployment
+
+on:
+  push:
+    branches:
+      - internalAssignement_Shreya
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build
+      - name: Check backend project
+        run: |
+          cd backend
+          dotnet --version
+          dotnet build backend.csproj -c Release
